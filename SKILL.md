@@ -166,6 +166,26 @@ After flashing: run `dtb_selector`, pick brand and model, decline overclocking.
 Then **verify** that `boot.ini` in the BOOT root loads the expected `.dtb`, and parse
 that file to confirm the resolution.
 
+## R36S-branded K36 clones — a second data point
+
+A device sold as an "R36S" can be a **K36 clone**: 640×480 panel, stock DTB
+identifying only as the generic `rockchip,rk3326-evb-lp3-v12`, correct under
+ArkOS4Clone with the `k36` device tree. Verified specifics in
+`references/k36-clones.md`; the ones that bite hardest:
+
+- **balenaEtcher rejects ArkOS4Clone images** as corrupted — they are fine, use
+  Rufus in DD mode
+- SELECT/START report as **codes 704/705** (`BTN_TRIGGER_HAPPY1/2`), not 314/315 —
+  exit combos hardcoding the standard codes cannot be exited
+- ES holds an **exclusive evdev grab** in the menu — input diagnostics see nothing
+  until run from inside a launched tool
+- A new SD card can **corrupt data silently** (same size, different hash, no
+  error) — write + read-back verify every card once
+- **USB device mode is dead in hardware** (OTG ID pin tied to host role) — gadget
+  setup binds but the PC never enumerates; use Wi-Fi, do not chase it
+- No RTC, no double-buffering on the panel, and clone dongles need a 2.4 GHz
+  network — hotspot recipe and framebuffer-app notes in the reference
+
 ## Flashing an image on Windows
 
 **Raw disk writes from PowerShell do not work** — `UnauthorizedAccessException`

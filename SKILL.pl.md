@@ -165,6 +165,30 @@ Po wgraniu obrazu: uruchom `dtb_selector`, wybierz markę i model, odrzuć
 podkręcanie. Potem **zweryfikuj**, że `boot.ini` w korzeniu BOOT ładuje właściwy
 `.dtb`, i sparsuj ten plik, żeby potwierdzić rozdzielczość.
 
+## Klony K36 sprzedawane jako "R36S" — drugi punkt odniesienia
+
+Urządzenie sprzedawane jako „R36S" może być **klonem K36**: panel 640×480,
+fabryczny DTB identyfikujący się tylko jako generyczny
+`rockchip,rk3326-evb-lp3-v12`, poprawnie działający pod ArkOS4Clone z device tree
+`k36`. Zweryfikowane szczegóły w `references/k36-clones.md` (EN); te, które bolą
+najbardziej:
+
+- **balenaEtcher odrzuca obrazy ArkOS4Clone** jako uszkodzone — są w porządku,
+  użyj Rufusa w trybie DD
+- SELECT/START zgłaszają się jako **kody 704/705** (`BTN_TRIGGER_HAPPY1/2`),
+  nie 314/315 — kombinacji wyjścia zaszytej na standardowe kody nie da się
+  wywołać
+- ES trzyma **wyłączny grab na evdev** w menu — diagnostyka wejścia nie widzi
+  nic, dopóki nie działa z wnętrza uruchomionego narzędzia
+- Nowa karta SD potrafi **po cichu przekłamywać dane** (ten sam rozmiar, inny
+  hash, zero błędów) — każdą kartę raz zweryfikuj zapisem i odczytem
+- **Tryb USB device jest martwy sprzętowo** (pin ID OTG związany z rolą hosta) —
+  gadżet się binduje, ale PC nigdy niczego nie wykrywa; używaj Wi-Fi, nie trać
+  na to czasu
+- Brak RTC, brak podwójnego buforowania na panelu, a klonowe dongle wymagają
+  sieci 2,4 GHz — przepis na hotspot i notatki o aplikacjach framebuffer
+  w pliku referencyjnym
+
 ## Wgrywanie obrazu na Windows
 
 **Surowy zapis na dysk z PowerShella nie działa** — `UnauthorizedAccessException`
