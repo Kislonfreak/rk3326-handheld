@@ -66,13 +66,16 @@ about a handheld, ArkOS or `.dtb` files and it triggers on its own.
 | `SKILL.md` | The skill itself (English) |
 | `SKILL.pl.md` | Polish version |
 | `references/dtb-parser.ps1` | Device tree parser — reads panel resolution from `.dtb` |
+| `references/k36-clones.md` | R36S-branded K36 clone specifics — flashing, non-standard inputs, hotspot networking, framebuffer apps, dead USB device mode |
 
 ## Scope and limits
 
-This documents **one device examined thoroughly**, not the entire RK3326 family.
-Thermal trip points, file paths and remote-service behaviour were confirmed on an
-R40XX running ArkOS. On an Anbernic RG351 or a Powkiddy RGB20S some specifics will
-differ — the structure and method carry over, the exact numbers need rechecking.
+This documents **two devices examined thoroughly**, not the entire RK3326 family:
+an R40XX running ArkOS (thermal trip points, file paths, remote-service behaviour)
+and an R36S-branded K36 clone running ArkOS4Clone (flashing, input codes,
+networking, framebuffer details). On an Anbernic RG351 or a Powkiddy RGB20S some
+specifics will differ — the structure and method carry over, the exact numbers
+need rechecking.
 
 The skill does not help obtain ROMs or console BIOS files. Those are copyrighted;
 supply your own dumps.
@@ -143,13 +146,16 @@ prostu zapytaj o konsolę, ArkOS czy pliki `.dtb` — uruchomi się sam.
 | `SKILL.md` | Sam skill (angielski) |
 | `SKILL.pl.md` | Wersja polska |
 | `references/dtb-parser.ps1` | Parser device tree — odczyt rozdzielczości z `.dtb` |
+| `references/k36-clones.md` | Specyfika klonów K36 sprzedawanych jako R36S — wgrywanie, niestandardowe kody przycisków, hotspot, aplikacje framebuffer, martwy tryb USB device (EN) |
 
 ## Zakres i granice
 
-Opisuje **jedno urządzenie przebadane dogłębnie**, nie całą rodzinę RK3326. Progi
-termiczne, ścieżki plików i zachowanie usług zdalnych potwierdzono na R40XX z ArkOS.
-Na Anbernic RG351 czy Powkiddy RGB20S część szczegółów będzie inna — struktura
-i metoda zostają, konkretne liczby wymagają sprawdzenia.
+Opisuje **dwa urządzenia przebadane dogłębnie**, nie całą rodzinę RK3326: R40XX
+z ArkOS (progi termiczne, ścieżki plików, zachowanie usług zdalnych) oraz klona
+K36 sprzedawanego jako R36S, z ArkOS4Clone (wgrywanie obrazu, kody wejścia,
+sieć, szczegóły framebuffera). Na Anbernic RG351 czy Powkiddy RGB20S część
+szczegółów będzie inna — struktura i metoda zostają, konkretne liczby wymagają
+sprawdzenia.
 
 Skill nie pomaga w zdobywaniu ROM-ów ani BIOS-ów konsol. Są objęte prawem autorskim;
 dostarcz własne zrzuty.
